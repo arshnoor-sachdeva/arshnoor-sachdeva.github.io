@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencil Drawing Machine — Arshnoor Singh Sachdeva</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #f4f5f3; --surface: #fafaf8;
+    --border: #d9dad4; --accent: #80610f; --accent2: #37694f;
+    --text: #1b1c19; --muted: #50514b; --faint: #8b8c84;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(128,97,15,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(128,97,15,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.8rem; letter-spacing: 0.15em; color: var(--accent); text-decoration: none; text-transform: uppercase; }
+  .nav-back { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-back:hover { color: var(--text); }
+  .nav-back::before { content: '← '; }
+  .project-hero { position: relative; z-index: 1; padding: 10rem 4rem 4rem; max-width: 1200px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+  .project-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+  .project-eyebrow::before { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--accent); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 2rem; max-width: 800px; }
+  .project-meta-row { display: flex; gap: 3rem; flex-wrap: wrap; margin-top: 2rem; }
+  .meta-item { display: flex; flex-direction: column; gap: 0.3rem; }
+  .meta-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .meta-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .project-image-main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 3rem 4rem; }
+  .image-placeholder { width: 100%; aspect-ratio: 16/9; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); position: relative; overflow: hidden; }
+  .image-placeholder::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(128,97,15,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(128,97,15,0.04) 1px, transparent 1px); background-size: 30px 30px; }
+  .project-content { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 4rem 6rem; display: grid; grid-template-columns: 2fr 1fr; gap: 6rem; align-items: start; }
+  .content-main h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2.5rem; color: var(--text); }
+  .content-main h2:first-child { margin-top: 0; }
+  .content-main p { color: var(--muted); font-weight: 300; line-height: 1.9; font-size: 1rem; margin-bottom: 1rem; }
+  .content-main p span { color: var(--text); }
+  .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+  .image-grid .image-placeholder { aspect-ratio: 4/3; }
+  .image-grid > div { min-width: 0; }
+  .image-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .content-sidebar { position: sticky; top: 6rem; }
+  .sidebar-box { border: 1px solid var(--border); background: var(--surface); padding: 1.5rem; margin-bottom: 1.5rem; position: relative; }
+  .sidebar-box::before { content: ''; position: absolute; top: -1px; left: 0; width: 30px; height: 2px; background: var(--accent); }
+  .sidebar-box h3 { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .sidebar-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .sidebar-box ul li { font-size: 0.88rem; color: var(--muted); font-weight: 300; padding-left: 1rem; position: relative; }
+  .sidebar-box ul li::before { content: '—'; position: absolute; left: 0; color: var(--faint); font-size: 0.7rem; }
+  .outcome-stat { margin-bottom: 1rem; }
+  .outcome-number { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--accent); font-weight: 700; line-height: 1; }
+  .outcome-label { font-size: 0.8rem; color: var(--muted); font-weight: 300; margin-top: 0.2rem; }
+  .project-footer-nav { position: relative; z-index: 1; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; }
+  .footer-nav-item { padding: 2.5rem 4rem; text-decoration: none; color: var(--text); transition: background 0.2s; display: flex; flex-direction: column; gap: 0.4rem; }
+  .footer-nav-item:hover { background: var(--surface); }
+  .footer-nav-item:first-child { border-right: 1px solid var(--border); }
+  .footer-nav-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .footer-nav-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .project-hero { padding: 7rem 1.5rem 3rem; }
+    .project-image-main { padding: 2rem 1.5rem; }
+    .project-content { grid-template-columns: 1fr; padding: 2rem 1.5rem 4rem; gap: 3rem; }
+    .content-sidebar { position: static; }
+    .project-footer-nav { grid-template-columns: 1fr; }
+    .footer-nav-item { padding: 2rem 1.5rem; }
+    .footer-nav-item:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+    footer { padding: 1.5rem; flex-direction: column; gap: 1rem; }
+    .image-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Arshnoor.mech</a>
+  <a href="index.html#projects" class="nav-back">All Projects</a>
+</nav>
+
+<div class="project-hero">
+  <div class="project-eyebrow">Personal Project · Mechatronics</div>
+  <h1>Pencil Drawing Machine</h1>
+  <div class="project-meta-row">
+    <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Personal project</span></div>
+    <div class="meta-item"><span class="meta-label">Status</span><span class="meta-value">Designed in CAD, not built yet</span></div>
+    <div class="meta-item"><span class="meta-label">Started</span><span class="meta-value">December 2026</span></div>
+    <div class="meta-item"><span class="meta-label">Tools</span><span class="meta-value">CAD · FEA · ESP32 · JavaScript</span></div>
+  </div>
+</div>
+
+<div class="project-image-main">
+  <div class="image-placeholder">
+    <img src="drawing_machine.jpg" alt="Pencil drawing machine with turntable and arm" style="object-fit:contain">
+  </div>
+</div>
+
+<div class="project-content">
+  <div class="content-main">
+
+    <h2>Overview</h2>
+    <p>A desktop machine that takes a photo and draws it with a real pencil on a small card. The card sits on a <span>turntable</span> and the pencil moves along a single arm, so two motors reach every point of a 90 mm circle.</p>
+    <h2>How It Works</h2>
+    <p>Two slim NEMA 17 motors drive the table and arm through toothed belts, and an ESP32 runs the motion. A limit switch finds the end of the arm, and a magnet with a Hall sensor finds the table’s zero position.</p>
+    <p>The pencil rides on <span>printed flexure springs</span>. A small servo bends a spring finger to press it onto the paper at about 1.2 N, and the springs relax completely when the machine is parked.</p>
+    <h2>The Software</h2>
+    <p>A photo is converted into pencil strokes, then into motor moves. Straight lines on paper are curves for a turntable, so long strokes are split into short pieces that stay within 0.03 mm of the true line.</p>
+    <p>The photo-to-strokes step already runs in the browser. <a href="photo-to-strokes.html" style="color:var(--accent)">Try it with your own photo →</a></p>
+    <h2>What I Have Checked</h2>
+    <p>In simulation, the arm has a safety factor of 9.9 under belt tension and moves 0.016 mm under pencil drag. No parts touch when the table, arm, and pencil are each moved through their travel in the model.</p>
+    <h2>Next Steps</h2>
+    <p>Build the first version and draw clean outlines. A second pencil head is already modeled: it tilts the pencil up to 50° so it can shade with the side of the lead.</p>
+    <p>The idea came from a <a href="https://www.instagram.com/reel/Dg7OxXChB8q/" style="color:var(--accent)">coaster-drawing machine by prasanna_inamati</a>.</p>
+    <div class="image-grid"><div><div class="image-placeholder" style="background:#fff"><img src="drawing_machine_arm.jpg" alt="Drawing machine seen from the arm side" style="object-fit:contain"></div></div></div>
+
+  </div>
+
+  <div class="content-sidebar">
+    <div class="sidebar-box">
+      <h3>Design Figures</h3>
+      <div class="outcome-stat">
+        <div class="outcome-number">90 mm</div>
+        <div class="outcome-label">Drawing diameter</div>
+      </div>
+      <div class="outcome-stat">
+        <div class="outcome-number">2</div>
+        <div class="outcome-label">Motors, plus one servo</div>
+      </div>
+      <div class="outcome-stat">
+        <div class="outcome-number">1.2 N</div>
+        <div class="outcome-label">Planned pencil force</div>
+      </div>
+      <div class="outcome-stat">
+        <div class="outcome-number">0.03 mm</div>
+        <div class="outcome-label">Largest path error from splitting lines</div>
+      </div>
+    </div>
+    <div class="sidebar-box">
+      <h3>Tools & Methods</h3>
+      <ul>
+        <li>Belt drives and linear rail</li>
+        <li>Flexure springs</li>
+        <li>Stress simulation</li>
+        <li>ESP32 motion control</li>
+        <li>G-code and polar motion</li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>Work So Far</h3>
+      <ul>
+        <li>Machine CAD</li>
+        <li>Flexure and servo design</li>
+        <li>Homing and motion planning</li>
+        <li>Photo-to-strokes tool</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="project-footer-nav">
+  <a href="project2.html" class="footer-nav-item">
+    <span class="footer-nav-label">← Previous</span>
+    <span class="footer-nav-title">Chassis Durability & NVH Analysis</span>
+  </a>
+  <a href="push-pull-stage.html" class="footer-nav-item" style="text-align:right; align-items:flex-end;">
+    <span class="footer-nav-label">Next →</span>
+    <span class="footer-nav-title">Push-to-Pull Stage</span>
+  </a>
+</div>
+
+<footer>
+  <p>© 2026 Arshnoor Singh Sachdeva. All rights reserved.</p>
+  <p>Mechanical Design Engineer — San Francisco Bay Area</p>
+</footer>
+</body>
+</html>

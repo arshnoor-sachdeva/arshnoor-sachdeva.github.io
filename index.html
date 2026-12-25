@@ -7,15 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f0f0d;
-    --bg2: #161612;
-    --surface: #1d1d18;
-    --border: #2e2e26;
-    --accent: #c8a84b;
-    --accent2: #8db4a0;
-    --text: #e8e6df;
-    --muted: #7a7870;
-    --faint: #3a3a32;
+    --bg: #ffffff;
+    --bg2: #f4f5f3;
+    --surface: #fafaf8;
+    --border: #d9dad4;
+    --accent: #80610f;
+    --accent2: #37694f;
+    --text: #1b1c19;
+    --muted: #50514b;
+    --faint: #8b8c84;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,8 +34,8 @@
     position: fixed;
     inset: 0;
     background-image:
-      linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(128,97,15,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(128,97,15,0.03) 1px, transparent 1px);
     background-size: 40px 40px;
     pointer-events: none;
     z-index: 0;
@@ -49,7 +49,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 1.2rem 4rem;
-    background: rgba(15,15,13,0.92);
+    background: rgba(255,255,255,0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
@@ -94,7 +94,7 @@
     position: absolute;
     font-family: 'DM Mono', monospace;
     font-size: 0.65rem;
-    color: var(--faint);
+    color: var(--muted);
     letter-spacing: 0.08em;
   }
   .hero-corner.tl { top: 5rem; left: 4rem; }
@@ -195,7 +195,7 @@
     font-size: clamp(8rem, 18vw, 18rem);
     font-weight: 700;
     color: transparent;
-    -webkit-text-stroke: 1px var(--faint);
+    -webkit-text-stroke: 1px #c9cac3;
     line-height: 1;
     user-select: none;
     pointer-events: none;
@@ -340,6 +340,14 @@
     display: block;
   }
 
+  .card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-content: center; }
+  .card-wide .project-img { grid-row: 1 / 7; margin-bottom: 0; }
+  .card-wide .project-tag { grid-row: 2; }
+  .card-wide .project-title { grid-row: 3; }
+  .card-wide .project-desc { grid-row: 4; }
+  .card-wide .project-meta { grid-row: 5; }
+  @media (max-width: 900px) { .card-wide { display: block; } .card-wide .project-img { margin-bottom: 1.5rem; } }
+
   .project-card:hover { background: var(--surface); }
 
   .project-card::after {
@@ -356,7 +364,6 @@
   .project-img {
     width: 100%;
     aspect-ratio: 16/9;
-    background: var(--faint);
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
@@ -366,7 +373,6 @@
     color: var(--muted);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    border: 1px solid var(--border);
     position: relative;
     overflow: hidden;
   }
@@ -374,16 +380,6 @@
   /* Bottom row cards same ratio as top since they're now the same width */
   .projects-grid-bottom .project-img {
     aspect-ratio: 16/9;
-  }
-
-  .project-img::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(200,168,75,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200,168,75,0.06) 1px, transparent 1px);
-    background-size: 20px 20px;
   }
 
   .project-img img {
@@ -405,7 +401,7 @@
 
   .project-title {
     font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: 0.75rem;
     line-height: 1.3;
@@ -428,8 +424,8 @@
     gap: 1rem;
     margin-top: 1.2rem;
     font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    color: var(--faint);
+    font-size: 0.68rem;
+    color: var(--muted);
     letter-spacing: 0.08em;
     flex-wrap: wrap;
   }
@@ -623,7 +619,7 @@
   footer p {
     font-family: 'DM Mono', monospace;
     font-size: 0.65rem;
-    color: var(--faint);
+    color: var(--muted);
     letter-spacing: 0.1em;
   }
 
@@ -661,7 +657,7 @@
   <div class="corner-mark bl"></div>
   <div class="corner-mark br"></div>
   <span class="hero-corner tl">LAT 37.7749° N</span>
-  <span class="hero-corner tr">REV. 2025.02</span>
+  <span class="hero-corner tr">REV. 2026.12</span>
   <span class="hero-corner bl">FOLIO v1.0</span>
   <span class="hero-corner br">MECH. ENG.</span>
 
@@ -686,11 +682,11 @@
     <div class="about-text">
       <p>I build precision mechanical systems for scientific instruments — taking ownership of the full design lifecycle from early concept and detailed CAD through CNC-machined prototypes, testing, and production-ready integration.</p>
       <p>My experience spans vacuum-compatible design, thermal systems, and electromechanical integration, developed across a fast-paced instrumentation startup and a structural analysis internship at Tesla. I work closely with manufacturing teams and suppliers to ensure designs are not just functional, but buildable.</p>
-      <p>Currently based in <span>San Francisco Bay Area</span> (open to relocting in the US), open to roles in <span>precision instrumentation, robotics hardware, and product development</span>.</p>
+      <p>Currently based in <span>San Francisco Bay Area</span> (open to relocating within the US), open to roles in <span>precision instrumentation, robotics hardware, and product development</span>.</p>
     </div>
     <div class="about-stats">
       <div class="stat-box">
-        <div class="stat-number">2+</div>
+        <div class="stat-number">3+</div>
         <div class="stat-label">Years Experience</div>
       </div>
       <div class="stat-box">
@@ -703,7 +699,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-number">M.S.</div>
-        <div class="stat-label">Robotics & Mech.</div>
+        <div class="stat-label">Robotics &amp; Mech.</div>
       </div>
     </div>
   </div>
@@ -715,69 +711,177 @@
     <div class="section-label">02 — Projects</div>
     <h2>Selected Work</h2>
 
-    <!-- Top row: 2 featured projects -->
     <div class="projects-grid-top">
 
-      <a href="project1.html" class="project-card">
-        <div class="project-img" style="background:#000; display:flex; align-items:center; justify-content:center; padding:2rem;">
-          <img src="zonexus1.png" alt="ZoNexus" style="max-width:60%; max-height:60%; object-fit:contain; position:static;">
+      <a href="transfer-module.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_transfer.webp" alt="SEM transfer module with its cable and controller box">
         </div>
-        <div class="project-tag">Precision Instrumentation · ZoNexus LLC</div>
-        <div class="project-title">Precision Instruments Development</div>
-        <p class="project-desc">End-to-end development of vacuum-compatible scientific instruments for electron microscopy, including TEM holders and in-situ experiment platforms. Contributed to a $1.1M DOE SBIR Phase II award.</p>
-        <div class="project-meta">
-          <span>SolidWorks</span><span>·</span>
-          <span>GD&T</span><span>·</span>
-          <span>CNC Machining</span><span>·</span>
-          <span>2023 — Present</span>
+        <div class="project-tag">SEM / FIB · ZoNexus LLC</div>
+        <div class="project-title">SEM Vacuum Transfer Module</div>
+        <p class="project-desc">A two-axis motorized module that moves air-sensitive samples from a glove box into an electron microscope without exposing them to air. I designed the mechanism, controller board, and firmware.</p>
+        <div class="project-meta"><span>Lead Screws</span><span>·</span><span>Bellows</span><span>·</span><span>Steppers</span><span>·</span><span>Arduino</span></div>
+      </a>
+
+      <a href="multi-sample-holder.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_holder.webp" alt="Multi-sample TEM holder on its stand">
         </div>
+        <div class="project-tag">TEM · Motion Control · ZoNexus LLC</div>
+        <div class="project-title">Motorized Multi-Sample TEM Holder</div>
+        <p class="project-desc">Turned a hand-rotated drive into a motorized lead-screw module that moves between three samples inside the microscope. Now a commercial product.</p>
+        <div class="project-meta"><span>Motor Sizing</span><span>·</span><span>Gearing</span><span>·</span><span>PCB Design</span><span>·</span><span>Leak Testing</span></div>
+      </a>
+
+      <a href="peltier-module.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_peltier.webp" alt="Water-cooled Peltier cooling module">
+        </div>
+        <div class="project-tag">Thermal Design · ZoNexus LLC</div>
+        <div class="project-title">In-Vacuum Peltier Cooling Module</div>
+        <p class="project-desc">A water-cooled stage that holds samples below −60°C inside an SEM. The first working prototype took four months.</p>
+        <div class="project-meta"><span>Thermal Testing</span><span>·</span><span>Vacuum</span><span>·</span><span>Water Cooling</span></div>
+      </a>
+
+      <a href="tomography-holder.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_tomography.webp" alt="Continuous rotation tomography holder and controller">
+        </div>
+        <div class="project-tag">DOE SBIR Phase II · ZoNexus LLC</div>
+        <div class="project-title">Continuous Rotation Tomography Holder</div>
+        <p class="project-desc">A TEM holder that rotates the sample a full 360°. Thermal simulation and redesigned internal parts cut drift by 22% on a $1.1M DOE program.</p>
+        <div class="project-meta"><span>Thermal Simulation</span><span>·</span><span>Piezo Drive</span><span>·</span><span>Vacuum</span></div>
+      </a>
+
+      <a href="cryogenic-holder.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_cryo.webp" alt="Cryogenic TEM holder on its stand">
+        </div>
+        <div class="project-tag">TEM · Cryogenic · ZoNexus LLC</div>
+        <div class="project-title">Cryogenic TEM Holder</div>
+        <p class="project-desc">Keeps heat-sensitive and beam-sensitive samples at cryogenic temperatures during imaging. I used thermal simulation to find and remove unwanted heat paths.</p>
+        <div class="project-meta"><span>Cryogenics</span><span>·</span><span>Vacuum</span><span>·</span><span>Flex PCB</span></div>
       </a>
 
       <a href="project2.html" class="project-card">
         <div class="project-img">
-          <img src="tesla.jpg">
+          <img src="cover_brake.webp" alt="Von Mises stress on a brake pedal assembly">
         </div>
         <div class="project-tag">Structural Analysis · Tesla</div>
         <div class="project-title">Chassis Durability & NVH Analysis</div>
-        <p class="project-desc">Developed and validated FEA models for chassis subsystems — brake pedals, suspension components, and motor mounts — to evaluate fatigue life and vibrational performance.</p>
-        <div class="project-meta">
-          <span>FEA</span><span>·</span>
-          <span>ANSYS</span><span>·</span>
-          <span>NVH</span><span>·</span>
-          <span>Summer 2022</span>
-        </div>
+        <p class="project-desc">Finite element models of brake pedals, suspension parts, and motor mounts. Traced brake pedal deflection to the dash panel and raised stiffness by 30%.</p>
+        <div class="project-meta"><span>ANSA</span><span>·</span><span>ABAQUS</span><span>·</span><span>nCode</span><span>·</span><span>Summer 2022</span></div>
       </a>
 
     </div>
 
-    <!-- Bottom row: 3 projects -->
-    <div class="projects-grid-bottom">
+    <h2 style="margin-top:5rem">Personal Projects</h2>
+    <p class="project-desc" style="max-width:640px">Designs I am working on now, plus my university off-road car. Figures for the projects marked “In Progress” are predictions until the parts are printed and tested.</p>
+    <div class="projects-grid-top" style="margin-top:2rem">
 
-      <a href="project3.html" class="project-card">
+      <a href="drawing-machine.html" class="project-card">
         <div class="project-img">
-          <img src="sae_baja.jpg" style="object-fit: cover;">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="cover_drawing.webp"><img src="cover_drawing_anim.webp" loading="lazy" alt="Animated CAD view of the drawing machine turning the paper and sketching a car"></picture>
+        </div>
+        <div class="project-tag">In Progress · Designed in CAD</div>
+        <div class="project-title">Pencil Drawing Machine</div>
+        <p class="project-desc">A small turntable machine that draws an uploaded photo in pencil. The photo-to-strokes software already runs.</p>
+        <div class="project-meta"><span>Belt Drive</span><span>·</span><span>Flexures</span><span>·</span><span>ESP32</span></div>
+      </a>
+
+      <a href="push-pull-stage.html" class="project-card">
+        <div class="project-img">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="cover_stage.webp"><img src="cover_stage_anim.webp" loading="lazy" alt="Animated CAD view: weights push the stage down and the sample in the middle stretches"></picture>
+        </div>
+        <div class="project-tag">In Progress · Designed in CAD</div>
+        <div class="project-title">Push-to-Pull Stage</div>
+        <p class="project-desc">A one-piece printed flexure that turns a push from above into a clean pull on a test sample, with no bearings or sliding parts.</p>
+        <div class="project-meta"><span>Flexures</span><span>·</span><span>FEA</span><span>·</span><span>3D Printing</span></div>
+      </a>
+
+      <a href="tolerance-calculator.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_calculator.webp" alt="Tolerance stack-up calculator showing worst-case and RSS results">
+        </div>
+        <div class="project-tag">Web Tool · Live</div>
+        <div class="project-title">Tolerance Stack-Up Calculator</div>
+        <p class="project-desc">Enter a chain of dimensions and get worst-case and RSS results against a required gap. It runs in the browser, so you can try it now.</p>
+        <div class="project-meta"><span>Worst Case</span><span>·</span><span>RSS</span><span>·</span><span>JavaScript</span></div>
+      </a>
+
+      <a href="cycloidal-gearbox.html" class="project-card">
+        <div class="project-img">
+          <img src="cover_gearbox.webp" alt="Cycloidal gearbox on its NEMA 17 motor, next to the test rig">
+        </div>
+        <div class="project-tag">In Progress · Designed in CAD</div>
+        <div class="project-title">Cycloidal Gearbox & Test Rig</div>
+        <p class="project-desc">A 3D-printed 15:1 gearbox for a small stepper motor, and the rig that will measure its torque, efficiency, and backlash.</p>
+        <div class="project-meta"><span>Gear Design</span><span>·</span><span>Load Cell</span><span>·</span><span>3D Printing</span></div>
+      </a>
+
+      <a href="project3.html" class="project-card card-wide">
+        <div class="project-img">
+          <img src="cover_baja.webp" alt="SAE Baja vehicle">
         </div>
         <div class="project-tag">Competition · SAE Baja</div>
         <div class="project-title">SAE Baja Off-Road Vehicle</div>
-        <p class="project-desc">Designed and built a single-seat off-road vehicle for the SAE Baja intercollegiate competition, focusing on structural integrity, drivetrain, and manufacturability.</p>
-        <div class="project-meta">
-          <span>Chassis Design</span><span>·</span>
-          <span>Drivetrain</span><span>·</span>
-          <span>Fabrication</span>
-        </div>
+        <p class="project-desc">Led the powertrain on a single-seat off-road car, including the team’s first telescopic driveshafts. Finished 7th overall.</p>
+        <div class="project-meta"><span>Gearbox</span><span>·</span><span>Driveshafts</span><span>·</span><span>FEA</span><span>·</span><span>2018 — 2020</span></div>
       </a>
 
-      <a href="project4.html" class="project-card">
+    </div>
+    <h2 style="margin-top:5rem">Miscellaneous Projects</h2>
+    <p class="project-desc" style="max-width:640px">Earlier design, analysis, and robotics projects, 2019–2023.</p>
+    <div class="projects-grid-top" style="margin-top:2rem">
+
+      <a href="project4.html#drone" class="project-card">
         <div class="project-img">
-          <img src="drone.png" style="object-fit: cover;">
+          <img src="cover_drone.webp" alt="NSF CPS challenge drone">
         </div>
-        <div class="project-tag">Various</div>
-        <div class="project-title">Miscellaneous Projects</div>
-        <p class="project-desc">A collection of academic and personal design projects spanning robotics, biomedical devices, structural optimization, and drone controls.</p>
-        <div class="project-meta">
-          <span>Multiple Disciplines</span><span>·</span>
-          <span>2019 — 2023</span>
+        <div class="project-tag">Robotics · 2022</div>
+        <div class="project-title">NSF CPS Challenge Drone</div>
+        <p class="project-desc">A drone programmed to flip in mid-air and deliver a probe to a moving vehicle. Simulated first, then the flip was tested on the real drone.</p>
+        <div class="project-meta"><span>ROS</span><span>·</span><span>Gazebo</span><span>·</span><span>Pixhawk</span><span>·</span><span>SolidWorks</span></div>
+      </a>
+
+      <a href="project4.html#vr-robot" class="project-card">
+        <div class="project-img">
+          <img src="cover_robot.webp" alt="Robot arm and parts from the virtual reality experiment">
         </div>
+        <div class="project-tag">Human Robot Interaction · 2022</div>
+        <div class="project-title">VR Study of Robot Intent</div>
+        <p class="project-desc">A virtual reality experiment comparing two ways for a robot to show people what it will do next, using a screw assembly task.</p>
+        <div class="project-meta"><span>Unity</span><span>·</span><span>ROS</span><span>·</span><span>Gazebo</span></div>
+      </a>
+
+      <a href="project4.html#brake-disc" class="project-card">
+        <div class="project-img">
+          <img src="cover_brakes.webp" alt="Stress and temperature results on a brake disc">
+        </div>
+        <div class="project-tag">Design Optimization · 2022</div>
+        <div class="project-title">Brake Disc Optimization</div>
+        <p class="project-desc">Cut brake disc volume by 8% while keeping stress, temperature, and vibration within limits.</p>
+        <div class="project-meta"><span>ANSYS</span><span>·</span><span>Design of Experiments</span></div>
+      </a>
+
+      <a href="project4.html#wheelchair" class="project-card">
+        <div class="project-img">
+          <img src="cover_wheelchair.webp" alt="Convertible wheelchair-stretcher prototype">
+        </div>
+        <div class="project-tag">Mechanical Design · 2019</div>
+        <div class="project-title">Convertible Wheelchair-Stretcher</div>
+        <p class="project-desc">A wheelchair that converts into a stretcher. I developed the conversion mechanism and CAD, and helped mill, drill, and weld it.</p>
+        <div class="project-meta"><span>SolidWorks</span><span>·</span><span>FEA</span><span>·</span><span>Fabrication</span></div>
+      </a>
+
+      <a href="project4.html#stent" class="project-card card-wide">
+        <div class="project-img">
+          <img src="cover_stent.webp" alt="Stress results on a cardiovascular stent model">
+        </div>
+        <div class="project-tag">Finite Element Analysis · 2019</div>
+        <div class="project-title">Cardiovascular Stent</div>
+        <p class="project-desc">Simulated a stent being expanded by a balloon. It sprang back 6%, comparable to the benchmark design.</p>
+        <div class="project-meta"><span>SolidWorks</span><span>·</span><span>ANSYS</span></div>
       </a>
 
     </div>
@@ -865,7 +969,7 @@
         <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
       </div>
       <div class="skill-item">
-        <span class="skill-name">Documentation</span>
+        <span class="skill-name">Python</span>
         <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
       </div>
     </div>
@@ -879,7 +983,7 @@
     <div class="section-label">04 — Resume</div>
     <h2>Experience &<br>Education</h2>
     <div style="margin-top:1.5rem; margin-bottom:3rem;">
-      <a href="Arshnoor_Singh.pdf" target="_blank" class="btn">Download Full Resume (PDF)</a>
+      <a href="Arshnoor_Singh_Sachdeva.pdf" target="_blank" class="btn">Download Full Resume (PDF)</a>
     </div>
 
     <div class="timeline">
@@ -888,7 +992,7 @@
         <div class="timeline-date">2023 — Present</div>
         <div class="timeline-role">Product Development Engineer</div>
         <div class="timeline-company">ZoNexus LLC · Richmond, CA</div>
-        <p class="timeline-desc">Led end-to-end mechanical development of precision scientific instruments — from concept design and detailed CAD through CNC-machined prototypes, system integration, and test validation — contributing to a $1.1M DOE SBIR Phase II award through thermal simulation work that reduced system drift by 22%.</p>
+        <p class="timeline-desc">I design motorized, vacuum, and cryogenic instruments for electron microscopes and take them from concept and CAD through prototypes, testing, and release. Six of 12+ prototypes have become commercial products. My thermal simulation and redesign work cut drift by 22% on a $1.1M DOE SBIR Phase II program.</p>
       </div>
 
       <div class="timeline-item">
@@ -902,7 +1006,7 @@
         <div class="timeline-date">2021 — 2023</div>
         <div class="timeline-role">M.S. Robotics & Autonomous Systems (Mechanical Concentration)</div>
         <div class="timeline-company">Arizona State University · GPA: 4.0</div>
-        <p class="timeline-desc">Teaching aide: solid mechanics, structural mechanics.</p>
+        <p class="timeline-desc">Teaching assistant: solid mechanics, structural mechanics.</p>
       </div>
 
       <div class="timeline-item">
@@ -923,14 +1027,14 @@
   <div class="contact-grid">
     <div class="contact-text">
       <p>I'm always open to discussing new projects, opportunities, or just talking shop about mechanical design. Whether you have a specific project in mind or just want to connect — reach out.</p>
-      <a href="mailto:arshnoor.sachdeva@gmail.com" class="btn">arshnoor.sachdeva@gmail.com</span></a>
+      <a href="mailto:arshnoor.sachdeva@gmail.com" class="btn">arshnoor.sachdeva@gmail.com</a>
     </div>
     <div class="contact-links">
       <a href="https://linkedin.com/in/arshnoor-sachdeva" class="contact-link" target="_blank">
         <span class="contact-link-icon">LinkedIn</span>
         <span>linkedin.com/in/arshnoor-sachdeva</span>
       </a>
-      <a href="Arshnoor_Singh.pdf" target="_blank" class="contact-link">
+      <a href="Arshnoor_Singh_Sachdeva.pdf" target="_blank" class="contact-link">
         <span class="contact-link-icon">Resume</span>
         <span>Download PDF</span>
       </a>
@@ -943,3 +1047,8 @@
 </section>
 
 <footer>
+  <p>© 2026 Arshnoor Singh Sachdeva. All rights reserved.</p>
+  <p>Mechanical Design Engineer — San Francisco Bay Area</p>
+</footer>
+</body>
+</html>

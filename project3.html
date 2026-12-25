@@ -7,15 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f0f0d; --bg2: #161612; --surface: #1d1d18;
-    --border: #2e2e26; --accent: #c8a84b; --accent2: #8db4a0;
-    --text: #e8e6df; --muted: #7a7870; --faint: #3a3a32;
+    --bg: #ffffff; --bg2: #f4f5f3; --surface: #fafaf8;
+    --border: #d9dad4; --accent: #80610f; --accent2: #37694f;
+    --text: #1b1c19; --muted: #50514b; --faint: #8b8c84;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; }
-  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(15,15,13,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(128,97,15,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(128,97,15,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.8rem; letter-spacing: 0.15em; color: var(--accent); text-decoration: none; text-transform: uppercase; }
   .nav-back { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .nav-back:hover { color: var(--text); }
@@ -30,8 +30,7 @@
   .meta-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
   .project-image-main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 3rem 4rem; }
   .image-placeholder { width: 100%; aspect-ratio: 16/9; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); position: relative; overflow: hidden; }
-  .image-placeholder::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px); background-size: 30px 30px; }
-  .image-caption { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.75rem; text-align: center; }
+  .image-placeholder::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(128,97,15,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(128,97,15,0.04) 1px, transparent 1px); background-size: 30px 30px; }
   .project-content { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 4rem 6rem; display: grid; grid-template-columns: 2fr 1fr; gap: 6rem; align-items: start; }
   .content-main h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2.5rem; color: var(--text); }
   .content-main h2:first-child { margin-top: 0; }
@@ -58,7 +57,7 @@
   .footer-nav-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
   .footer-nav-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
   footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
-  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--faint); letter-spacing: 0.1em; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .project-hero { padding: 7rem 1.5rem 3rem; }
@@ -80,21 +79,20 @@
 </nav>
 
 <div class="project-hero">
-  <div class="project-eyebrow">Competition · SAE Baja · Add year</div>
+  <div class="project-eyebrow">Competition · SAE Baja · 2018 — 2020</div>
   <h1>SAE Baja Off-Road Vehicle</h1>
   <div class="project-meta-row">
-    <div class="meta-item"><span class="meta-label">Competition</span><span class="meta-value">SAE Baja — Add event name</span></div>
-    <div class="meta-item"><span class="meta-label">My Role</span><span class="meta-value">Add your role on the team</span></div>
-    <div class="meta-item"><span class="meta-label">Timeline</span><span class="meta-value">Add timeline</span></div>
+    <div class="meta-item"><span class="meta-label">Competition</span><span class="meta-value">SAE Baja · BITS Pilani team</span></div>
+    <div class="meta-item"><span class="meta-label">My Role</span><span class="meta-value">Powertrain Lead</span></div>
+    <div class="meta-item"><span class="meta-label">Timeline</span><span class="meta-value">Jan 2018 — Jan 2020</span></div>
     <div class="meta-item"><span class="meta-label">Tools</span><span class="meta-value">SolidWorks · FEA · Fabrication</span></div>
   </div>
 </div>
 
 <div class="project-image-main">
   <div class="image-placeholder">
-    <img src="sae_baja.jpg" alt="baja atv">
+    <img src="sae_baja.jpg" alt="SAE Baja vehicle at competition">
   </div>
-  <p class="image-caption">Final vehicle at competition</p>
 </div>
 
 <div class="project-content">
@@ -104,26 +102,24 @@
     <p>As part of the SAE Baja intercollegiate engineering competition, our team designed, fabricated, and raced a single-seat off-road vehicle built around a restricted 10hp Briggs & Stratton engine. The competition evaluates vehicles on static design, cost analysis, sales pitch, and dynamic events including hill climb, maneuverability, and a grueling 4-hour endurance race.</p>
 
     <h2>My Role & Contributions</h2>
-    <p>Led the powertrain subsystem of the vehicle, designed the gearbox and driveshafts of the vehicle. I designed the CAD, prototyped, performed FEA analysis on the rear driveshaft assembly. I also designed telescopic driveshafts for the first time in the competition to improve the rear suspensions of the vehicle by 15%.</p>
-    <p>I was also involved in the assembly of the vehicle, manual machining of the components, fixturing and prototyping of the components.</p>
+    <p>I led the powertrain subsystem and designed the gearbox and driveshafts, from CAD and 3D-printed prototypes to FEA on the rear driveshaft assembly. I also designed the team’s first telescopic driveshafts, which improved rear suspension articulation by 10%.</p>
+    <p>I also helped with manual machining, fixturing, prototyping, and assembling the vehicle.</p>
 
     <div class="image-grid">
       <div>
         <div class="image-placeholder">
-          <img src="baja_rear.jpeg">
+          <img src="baja_rear.jpeg" alt="Rear powertrain assembly">
         </div>
-        <p class="image-caption" style="text-align:left; margin-top:0.5rem;">Rear Powertrain Assembly</p>
       </div>
       <div>
         <div class="image-placeholder">
-          <img src="baja_2.png">
+          <img src="baja_2.png" alt="Vehicle at technical inspection">
         </div>
-        <p class="image-caption" style="text-align:left; margin-top:0.5rem;">Technical Inspection</p>
       </div>
     </div>
 
     <h2>Outcome</h2>
-    <p>Finished 7th overall in the competition, and got a recognition for the telescopic driveshaft design.</p>
+    <p>Finished 7th overall in the competition, and received recognition for the telescopic driveshaft design.</p>
 
   </div>
 
@@ -131,7 +127,7 @@
     <div class="sidebar-box">
       <h3>Key Outcomes</h3>
       <div class="outcome-stat">
-        <div class="outcome-number">07</div>
+        <div class="outcome-number">7th</div>
         <div class="outcome-label">Final ranking</div>
       </div>
       <div class="outcome-stat">
@@ -139,7 +135,7 @@
         <div class="outcome-label">Vehicle weight</div>
       </div>
       <div class="outcome-stat">
-        <div class="outcome-number">15%</div>
+        <div class="outcome-number">10%</div>
         <div class="outcome-label">Improved rear suspension articulation</div>
       </div>
     </div>
@@ -156,8 +152,8 @@
     <div class="sidebar-box">
       <h3>My Contributions</h3>
       <ul>
-        <li>Powertrain subsystem head</li>
-        <li>FEA analysis of driveshaft</li>
+        <li>Powertrain lead</li>
+        <li>FEA of the rear driveshaft</li>
         <li>3D-printed prototyping</li>
         <li>Manual machining of components</li>
       </ul>
@@ -166,9 +162,9 @@
 </div>
 
 <div class="project-footer-nav">
-  <a href="project2.html" class="footer-nav-item">
+  <a href="cycloidal-gearbox.html" class="footer-nav-item">
     <span class="footer-nav-label">← Previous</span>
-    <span class="footer-nav-title">Chassis Durability & NVH Analysis</span>
+    <span class="footer-nav-title">Cycloidal Gearbox & Test Rig</span>
   </a>
   <a href="project4.html" class="footer-nav-item" style="text-align:right; align-items:flex-end;">
     <span class="footer-nav-label">Next →</span>
@@ -177,7 +173,7 @@
 </div>
 
 <footer>
-  <p>© 2025 Arshnoor Singh Sachdeva. All rights reserved.</p>
+  <p>© 2026 Arshnoor Singh Sachdeva. All rights reserved.</p>
   <p>Mechanical Design Engineer — San Francisco Bay Area</p>
 </footer>
 </body>

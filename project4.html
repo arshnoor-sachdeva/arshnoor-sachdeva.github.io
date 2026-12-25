@@ -7,15 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f0f0d; --bg2: #161612; --surface: #1d1d18;
-    --border: #2e2e26; --accent: #c8a84b; --accent2: #8db4a0;
-    --text: #e8e6df; --muted: #7a7870; --faint: #3a3a32;
+    --bg: #ffffff; --bg2: #f4f5f3; --surface: #fafaf8;
+    --border: #d9dad4; --accent: #80610f; --accent2: #37694f;
+    --text: #1b1c19; --muted: #50514b; --faint: #8b8c84;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; }
-  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(15,15,13,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(128,97,15,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(128,97,15,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.8rem; letter-spacing: 0.15em; color: var(--accent); text-decoration: none; text-transform: uppercase; }
   .nav-back { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .nav-back:hover { color: var(--text); }
@@ -30,8 +30,7 @@
   .meta-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
   .project-image-main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 3rem 4rem; }
   .image-placeholder { width: 100%; aspect-ratio: 16/9; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); position: relative; overflow: hidden; }
-  .image-placeholder::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px); background-size: 30px 30px; }
-  .image-caption { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.75rem; text-align: center; }
+  .image-placeholder::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(128,97,15,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(128,97,15,0.04) 1px, transparent 1px); background-size: 30px 30px; }
   .project-content { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 4rem 6rem; display: grid; grid-template-columns: 2fr 1fr; gap: 6rem; align-items: start; }
   .content-main h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2.5rem; color: var(--text); }
   .content-main h2:first-child { margin-top: 0; }
@@ -56,7 +55,7 @@
   .footer-nav-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
   .footer-nav-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
   footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
-  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--faint); letter-spacing: 0.1em; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .project-hero { padding: 7rem 1.5rem 3rem; }
@@ -98,10 +97,11 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5px;
-  background: var(--border);
+  background: var(--bg2);
 }
 
-.misc-card {
+.misc-card { scroll-margin-top: 6rem;
+  box-shadow: 0 0 0 1.5px var(--border);
   background: var(--bg);
   padding: 2rem;
   position: relative;
@@ -124,8 +124,7 @@
 
 .misc-img {
   width: 100%;
-  aspect-ratio: 4/3;
-  background: var(--faint);
+  aspect-ratio: 16/9;
   margin-bottom: 1.2rem;
   display: flex;
   align-items: center;
@@ -135,24 +134,14 @@
   color: var(--muted);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
 }
 
-.misc-img::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(200,168,75,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200,168,75,0.05) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
 
 .misc-img img {
   width: 100%; height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   position: absolute; inset: 0;
 }
 
@@ -185,8 +174,8 @@
   gap: 0.75rem;
   margin-top: 1rem;
   font-family: 'DM Mono', monospace;
-  font-size: 0.58rem;
-  color: var(--faint);
+  font-size: 0.66rem;
+  color: var(--muted);
   letter-spacing: 0.08em;
   flex-wrap: wrap;
 }
@@ -211,9 +200,9 @@
 
 <div class="misc-grid">
 
-  <div class="misc-card">
+  <div class="misc-card" id="brake-disc">
     <div class="misc-img">
-      <img src="brakes.png" alt="design optimization">
+      <img src="cover_brakes.webp" alt="Brake disc optimization">
     </div>
     <div class="misc-tag">Design optimization · 2022</div>
     <div class="misc-title">Brake Disc Optimization</div>
@@ -223,21 +212,21 @@
     </div>
   </div>
 
-  <div class="misc-card">
+  <div class="misc-card" id="drone">
     <div class="misc-img">
-      <img src="drone.png" alt="nps challenge">
+      <img src="cover_drone.webp" alt="Drone for the NSF CPS Challenge">
     </div>  
     <div class="misc-tag">Robotics · 2022</div>
     <div class="misc-title">NSF CPS Challenge</div>
-    <p class="misc-desc">Developed control algorithms for a drone to execute mid-air flips and deliver a probe to a moving vehicle, simulated in Gazebo with ROS and Pixhawk-4. CAD modelled the drone in SolidWorks, fabricated components via 3D printing and laser cutting, and validated the flip maneuver on the physical hardware.</p>
+    <p class="misc-desc">Developed control algorithms for a drone to execute mid-air flips and deliver a probe to a moving vehicle, simulated in Gazebo with ROS and Pixhawk-4. Modeled the drone in SolidWorks, fabricated components via 3D printing and laser cutting, and validated the flip maneuver on the physical hardware.</p>
     <div class="misc-meta">
-      <span>Tool 1</span><span>·</span><span>Tool 2</span>
+      <span>ROS</span><span>·</span><span>Gazebo</span><span>·</span><span>Pixhawk</span><span>·</span><span>SolidWorks</span>
     </div>
   </div>
 
-  <div class="misc-card">
+  <div class="misc-card" id="vr-robot">
     <div class="misc-img">
-      <img src="more.png" alt="more project">
+      <img src="cover_robot.webp" alt="Virtual reality screw assembly experiment">
     </div>  
     <div class="misc-tag">Human Robot Interaction · 2022</div>
     <div class="misc-title">MORE Scholarship</div>
@@ -247,27 +236,27 @@
     </div>
   </div>
 
-  <div class="misc-card">
+  <div class="misc-card" id="wheelchair">
     <div class="misc-img">
-      <img src="wheelchair.png" alt="wheelchair">
+      <img src="cover_wheelchair.webp" alt="Convertible wheelchair-stretcher">
     </div>
     <div class="misc-tag">Mechanical design · 2019</div>
     <div class="misc-title">Wheelchair-stretcher convertible</div>
     <p class="misc-desc">Designed a convertible wheelchair-stretcher in SolidWorks, developing the conversion mechanism and producing fabrication-ready CAD models. Contributed to FEA analysis and hands-on fabrication including milling, drilling, and welding.</p>
     <div class="misc-meta">
-      <span>Tool 1</span><span>·</span><span>Tool 2</span>
+      <span>SolidWorks</span><span>·</span><span>FEA</span><span>·</span><span>Fabrication</span>
     </div>
   </div>
 
-  <div class="misc-card">
+  <div class="misc-card" id="stent">
     <div class="misc-img">
-      <img src="stent.png" alt="cardiovascular">
+      <img src="cover_stent.webp" alt="Cardiovascular stent model">
     </div>
     <div class="misc-tag">Finite Element Analysis · 2019</div>
     <div class="misc-title">Cardiovascular stent</div>
-    <p class="misc-desc">CAD modelled a cardiovascular stent in SolidWorks and performed FEA in ANSYS to simulate balloon angioplasty deployment. Achieved a recoil percentage of 6%, comparable to the benchmark stent design.</p>
+    <p class="misc-desc">Modeled a cardiovascular stent in SolidWorks and performed FEA in ANSYS to simulate balloon angioplasty deployment. Achieved a recoil percentage of 6%, comparable to the benchmark stent design.</p>
     <div class="misc-meta">
-      <span>Tool 1</span><span>·</span><span>Tool 2</span>
+      <span>SolidWorks</span><span>·</span><span>ANSYS</span>
     </div>
   </div>
 
@@ -280,14 +269,14 @@
     <span class="footer-nav-label">← Previous</span>
     <span class="footer-nav-title">SAE Baja Off-Road Vehicle</span>
   </a>
-  <a href="project1.html" class="footer-nav-item" style="text-align:right; align-items:flex-end;">
+  <a href="transfer-module.html" class="footer-nav-item" style="text-align:right; align-items:flex-end;">
     <span class="footer-nav-label">Next →</span>
-    <span class="footer-nav-title">Precision Instruments Development</span>
+    <span class="footer-nav-title">SEM Vacuum Transfer Module</span>
   </a>
 </div>
 
 <footer>
-  <p>© 2025 Arshnoor Singh Sachdeva. All rights reserved.</p>
+  <p>© 2026 Arshnoor Singh Sachdeva. All rights reserved.</p>
   <p>Mechanical Design Engineer — San Francisco Bay Area</p>
 </footer>
 </body>
